@@ -7,39 +7,39 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 const programs = [
     {
         icon: BookOpen,
-        title: "Liberal Arts & Sciences",
-        description: "Explore the humanities, social sciences, and natural sciences with distinguished faculty.",
-        courses: "45+ Majors",
+        title: "Khoa học Xã hội & Nhân văn",
+        description: "Khám phá nhân văn, khoa học xã hội và khoa học tự nhiên với giảng viên uy tín.",
+        courses: "45+ Ngành",
     },
     {
         icon: FlaskConical,
-        title: "Engineering & Technology",
-        description: "Cutting-edge programs in engineering, computer science, and applied sciences.",
-        courses: "30+ Specializations",
+        title: "Kỹ thuật & Công nghệ",
+        description: "Chương trình tiên tiến về kỹ thuật, khoa học máy tính và khoa học ứng dụng.",
+        courses: "30+ Chuyên ngành",
     },
     {
         icon: Building2,
-        title: "Business & Economics",
-        description: "Prepare for leadership roles with our renowned business and economics programs.",
-        courses: "20+ Concentrations",
+        title: "Kinh doanh & Kinh tế",
+        description: "Chuẩn bị cho vai trò lãnh đạo với các chương trình kinh doanh và kinh tế nổi tiếng.",
+        courses: "20+ Chuyên ngành",
     },
     {
         icon: Users,
-        title: "Medicine & Health",
-        description: "World-class medical education and research in healthcare and life sciences.",
-        courses: "15+ Programs",
+        title: "Y khoa & Sức khỏe",
+        description: "Giáo dục và nghiên cứu y tế đẳng cấp thế giới về chăm sóc sức khỏe và khoa học sự sống.",
+        courses: "15+ Chương trình",
     },
     {
         icon: Lightbulb,
-        title: "Innovation & Design",
-        description: "Foster creativity and entrepreneurship through interdisciplinary programs.",
-        courses: "25+ Programs",
+        title: "Đổi mới & Thiết kế",
+        description: "Nuôi dưỡng sáng tạo và khởi nghiệp thông qua các chương trình liên ngành.",
+        courses: "25+ Chương trình",
     },
     {
         icon: Globe,
-        title: "Global Studies",
-        description: "Engage with international affairs, languages, and cross-cultural studies.",
-        courses: "35+ Programs",
+        title: "Nghiên cứu Quốc tế",
+        description: "Tham gia vào quan hệ quốc tế, ngôn ngữ và nghiên cứu đa văn hóa.",
+        courses: "35+ Chương trình",
     },
 ];
 
@@ -70,10 +70,10 @@ export function Programs() {
                     className="text-center space-y-4 mb-12 md:mb-16"
                 >
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
-                        World-Class Academic Programs
+                        Chương trình Học thuật Đẳng cấp
                     </h2>
                     <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                        Choose from over 150 undergraduate and graduate programs designed to prepare you for success.
+                        Lựa chọn từ hơn 150 chương trình đại học và sau đại học được thiết kế để chuẩn bị cho bạn thành công.
                     </p>
                 </motion.div>
 

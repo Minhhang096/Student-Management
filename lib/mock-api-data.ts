@@ -25,8 +25,8 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 1,
             username: 'admin',
             role: 'Admin',
-            fullName: 'System Administrator',
-            email: 'admin@univ.edu',
+            fullName: 'Quản trị viên Hệ thống',
+            email: 'admin@univ.edu.vn',
             isLocked: false,
             createdAt: '2020-01-01T00:00:00Z',
         }
@@ -37,8 +37,8 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 2,
             username: 'department',
             role: 'Department',
-            fullName: 'Emily Davis',
-            email: 'department@univ.edu',
+            fullName: 'Phạm Thị Mai',
+            email: 'mai.pt@univ.edu.vn',
             isLocked: false,
             createdAt: '2020-01-01T00:00:00Z',
         }
@@ -49,16 +49,16 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 3,
             username: 'turing',
             role: 'Teacher',
-            fullName: 'Dr. Alan Turing',
-            email: 'a.turing@univ.edu',
+            fullName: 'TS. Nguyễn Văn Minh',
+            email: 'minh.nv@univ.edu.vn',
             isLocked: false,
             createdAt: '2019-08-01T00:00:00Z',
             teacher: {
                 teacherId: 'T001',
-                fullName: 'Dr. Alan Turing',
-                email: 'a.turing@univ.edu',
+                fullName: 'TS. Nguyễn Văn Minh',
+                email: 'minh.nv@univ.edu.vn',
                 deptId: 'CS',
-                deptName: 'Computer Science',
+                deptName: 'Công nghệ Thông tin',
                 status: 'Active',
                 accountId: 3,
             }
@@ -70,16 +70,16 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 4,
             username: 'johnson',
             role: 'Teacher',
-            fullName: 'Dr. Katherine Johnson',
-            email: 'k.johnson@univ.edu',
+            fullName: 'TS. Trần Thị Hoa',
+            email: 'hoa.tt@univ.edu.vn',
             isLocked: false,
             createdAt: '2019-08-01T00:00:00Z',
             teacher: {
                 teacherId: 'T002',
-                fullName: 'Dr. Katherine Johnson',
-                email: 'k.johnson@univ.edu',
+                fullName: 'TS. Trần Thị Hoa',
+                email: 'hoa.tt@univ.edu.vn',
                 deptId: 'MATH',
-                deptName: 'Mathematics',
+                deptName: 'Toán học',
                 status: 'Active',
                 accountId: 4,
             }
@@ -91,16 +91,16 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 5,
             username: 'hopper',
             role: 'Teacher',
-            fullName: 'Dr. Grace Hopper',
-            email: 'g.hopper@univ.edu',
+            fullName: 'TS. Lê Văn Hùng',
+            email: 'hung.lv@univ.edu.vn',
             isLocked: false,
             createdAt: '2019-08-01T00:00:00Z',
             teacher: {
                 teacherId: 'T003',
-                fullName: 'Dr. Grace Hopper',
-                email: 'g.hopper@univ.edu',
+                fullName: 'TS. Lê Văn Hùng',
+                email: 'hung.lv@univ.edu.vn',
                 deptId: 'CS',
-                deptName: 'Computer Science',
+                deptName: 'Công nghệ Thông tin',
                 status: 'Active',
                 accountId: 5,
             }
@@ -112,20 +112,20 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 6,
             username: 'alice',
             role: 'Student',
-            fullName: 'Alice Weaver',
-            email: 'alice.w@univ.edu',
+            fullName: 'Nguyễn Văn An',
+            email: 'an.nv@univ.edu.vn',
             isLocked: false,
             createdAt: '2024-09-01T00:00:00Z',
             student: {
                 studentId: '2024001',
-                fullname: 'Alice Weaver',
+                fullname: 'Nguyễn Văn An',
                 dob: '2004-05-15',
-                email: 'alice.w@univ.edu',
+                email: 'an.nv@univ.edu.vn',
                 deptId: 'CS',
-                deptName: 'Computer Science',
+                deptName: 'Công nghệ Thông tin',
                 status: 'Active',
                 classId: 'CS2024A',
-                className: 'Computer Science 2024 - Section A',
+                className: 'CNTT 2024 - Nhóm A',
                 accountId: 6,
             }
         }
@@ -136,20 +136,20 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 7,
             username: 'bob',
             role: 'Student',
-            fullName: 'Bob Miller',
-            email: 'bob.m@univ.edu',
+            fullName: 'Trần Thị Bình',
+            email: 'binh.tt@univ.edu.vn',
             isLocked: false,
             createdAt: '2024-09-01T00:00:00Z',
             student: {
                 studentId: '2024002',
-                fullname: 'Bob Miller',
+                fullname: 'Trần Thị Bình',
                 dob: '2004-08-22',
-                email: 'bob.m@univ.edu',
+                email: 'binh.tt@univ.edu.vn',
                 deptId: 'MATH',
-                deptName: 'Mathematics',
+                deptName: 'Toán học',
                 status: 'Active',
                 classId: 'MATH2024',
-                className: 'Mathematics 2024',
+                className: 'Toán học 2024',
                 accountId: 7,
             }
         }
@@ -160,20 +160,20 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
             accountId: 8,
             username: 'charlie',
             role: 'Student',
-            fullName: 'Charlie Brown',
-            email: 'charlie.b@univ.edu',
+            fullName: 'Lê Văn Cường',
+            email: 'cuong.lv@univ.edu.vn',
             isLocked: false,
             createdAt: '2023-09-01T00:00:00Z',
             student: {
                 studentId: '2023015',
-                fullname: 'Charlie Brown',
+                fullname: 'Lê Văn Cường',
                 dob: '2003-03-10',
-                email: 'charlie.b@univ.edu',
+                email: 'cuong.lv@univ.edu.vn',
                 deptId: 'PHYS',
-                deptName: 'Physics',
+                deptName: 'Vật lý',
                 status: 'Active',
                 classId: 'PHYS2023',
-                className: 'Physics 2023',
+                className: 'Vật lý 2023',
                 accountId: 8,
             }
         }
@@ -185,11 +185,11 @@ export const mockUsers: Record<string, { password: string; user: UserDto }> = {
 // ============================================
 
 export const mockDepartments: DepartmentDto[] = [
-    { deptId: 'CS', deptName: 'Computer Science', studentCount: 2, teacherCount: 2, courseCount: 3 },
-    { deptId: 'MATH', deptName: 'Mathematics', studentCount: 1, teacherCount: 1, courseCount: 1 },
-    { deptId: 'PHYS', deptName: 'Physics', studentCount: 1, teacherCount: 0, courseCount: 0 },
-    { deptId: 'ENG', deptName: 'English Literature', studentCount: 0, teacherCount: 0, courseCount: 1 },
-    { deptId: 'BIO', deptName: 'Biology', studentCount: 0, teacherCount: 0, courseCount: 0 },
+    { deptId: 'CS', deptName: 'Công nghệ Thông tin', studentCount: 2, teacherCount: 2, courseCount: 3 },
+    { deptId: 'MATH', deptName: 'Toán học', studentCount: 1, teacherCount: 1, courseCount: 1 },
+    { deptId: 'PHYS', deptName: 'Vật lý', studentCount: 1, teacherCount: 0, courseCount: 0 },
+    { deptId: 'ENG', deptName: 'Văn học Anh', studentCount: 0, teacherCount: 0, courseCount: 1 },
+    { deptId: 'BIO', deptName: 'Sinh học', studentCount: 0, teacherCount: 0, courseCount: 0 },
 ];
 
 // ============================================
@@ -197,10 +197,10 @@ export const mockDepartments: DepartmentDto[] = [
 // ============================================
 
 export const mockClasses: ClassDto[] = [
-    { classId: 'CS2024A', className: 'Computer Science 2024 - Section A', deptId: 'CS', deptName: 'Computer Science', cohortYear: 2024, studentCount: 1 },
-    { classId: 'CS2024B', className: 'Computer Science 2024 - Section B', deptId: 'CS', deptName: 'Computer Science', cohortYear: 2024, studentCount: 0 },
-    { classId: 'MATH2024', className: 'Mathematics 2024', deptId: 'MATH', deptName: 'Mathematics', cohortYear: 2024, studentCount: 1 },
-    { classId: 'PHYS2023', className: 'Physics 2023', deptId: 'PHYS', deptName: 'Physics', cohortYear: 2023, studentCount: 1 },
+    { classId: 'CS2024A', className: 'CNTT 2024 - Nhóm A', deptId: 'CS', deptName: 'Công nghệ Thông tin', cohortYear: 2024, studentCount: 1 },
+    { classId: 'CS2024B', className: 'CNTT 2024 - Nhóm B', deptId: 'CS', deptName: 'Công nghệ Thông tin', cohortYear: 2024, studentCount: 0 },
+    { classId: 'MATH2024', className: 'Toán học 2024', deptId: 'MATH', deptName: 'Toán học', cohortYear: 2024, studentCount: 1 },
+    { classId: 'PHYS2023', className: 'Vật lý 2023', deptId: 'PHYS', deptName: 'Vật lý', cohortYear: 2023, studentCount: 1 },
 ];
 
 // ============================================
@@ -208,9 +208,9 @@ export const mockClasses: ClassDto[] = [
 // ============================================
 
 export const mockStudents: StudentDto[] = [
-    { studentId: '2024001', fullname: 'Alice Weaver', dob: '2004-05-15', email: 'alice.w@univ.edu', deptId: 'CS', deptName: 'Computer Science', status: 'Active', classId: 'CS2024A', className: 'Computer Science 2024 - Section A', accountId: 6 },
-    { studentId: '2024002', fullname: 'Bob Miller', dob: '2004-08-22', email: 'bob.m@univ.edu', deptId: 'MATH', deptName: 'Mathematics', status: 'Active', classId: 'MATH2024', className: 'Mathematics 2024', accountId: 7 },
-    { studentId: '2023015', fullname: 'Charlie Brown', dob: '2003-03-10', email: 'charlie.b@univ.edu', deptId: 'PHYS', deptName: 'Physics', status: 'Active', classId: 'PHYS2023', className: 'Physics 2023', accountId: 8 },
+    { studentId: '2024001', fullname: 'Nguyễn Văn An', dob: '2004-05-15', email: 'an.nv@univ.edu', deptId: 'CS', deptName: 'Công nghệ Thông tin', status: 'Active', classId: 'CS2024A', className: 'CNTT 2024 - Nhóm A', accountId: 6 },
+    { studentId: '2024002', fullname: 'Trần Thị Bình', dob: '2004-08-22', email: 'binh.tt@univ.edu', deptId: 'MATH', deptName: 'Toán học', status: 'Active', classId: 'MATH2024', className: 'Toán học 2024', accountId: 7 },
+    { studentId: '2023015', fullname: 'Lê Văn Cường', dob: '2003-03-10', email: 'cuong.lv@univ.edu', deptId: 'PHYS', deptName: 'Vật lý', status: 'Active', classId: 'PHYS2023', className: 'Vật lý 2023', accountId: 8 },
 ];
 
 // ============================================
@@ -218,9 +218,9 @@ export const mockStudents: StudentDto[] = [
 // ============================================
 
 export const mockTeachers: TeacherDto[] = [
-    { teacherId: 'T001', fullName: 'Dr. Alan Turing', email: 'a.turing@univ.edu', deptId: 'CS', deptName: 'Computer Science', status: 'Active', accountId: 3, sectionCount: 2 },
-    { teacherId: 'T002', fullName: 'Dr. Katherine Johnson', email: 'k.johnson@univ.edu', deptId: 'MATH', deptName: 'Mathematics', status: 'Active', accountId: 4, sectionCount: 1 },
-    { teacherId: 'T003', fullName: 'Dr. Grace Hopper', email: 'g.hopper@univ.edu', deptId: 'CS', deptName: 'Computer Science', status: 'Active', accountId: 5, sectionCount: 1 },
+    { teacherId: 'T001', fullName: 'TS. Nguyễn Văn Minh', email: 'minh.nv@univ.edu', deptId: 'CS', deptName: 'Công nghệ Thông tin', status: 'Active', accountId: 3, sectionCount: 2 },
+    { teacherId: 'T002', fullName: 'TS. Trần Thị Hoa', email: 'hoa.tt@univ.edu', deptId: 'MATH', deptName: 'Toán học', status: 'Active', accountId: 4, sectionCount: 1 },
+    { teacherId: 'T003', fullName: 'TS. Lê Văn Hùng', email: 'hung.lv@univ.edu', deptId: 'CS', deptName: 'Công nghệ Thông tin', status: 'Active', accountId: 5, sectionCount: 1 },
 ];
 
 // ============================================
@@ -228,11 +228,11 @@ export const mockTeachers: TeacherDto[] = [
 // ============================================
 
 export const mockCourses: CourseDto[] = [
-    { courseId: 'CS101', courseName: 'Introduction to Computer Science', credits: 4, deptId: 'CS', deptName: 'Computer Science', description: 'Foundational concepts in computing', sectionCount: 2 },
-    { courseId: 'CS201', courseName: 'Data Structures & Algorithms', credits: 4, deptId: 'CS', deptName: 'Computer Science', description: 'Core data structures and algorithms', sectionCount: 1 },
-    { courseId: 'CS450', courseName: 'Machine Learning', credits: 4, deptId: 'CS', deptName: 'Computer Science', description: 'Fundamentals of machine learning', sectionCount: 0 },
-    { courseId: 'MATH201', courseName: 'Linear Algebra', credits: 3, deptId: 'MATH', deptName: 'Mathematics', description: 'Vectors, matrices, and linear transformations', sectionCount: 1 },
-    { courseId: 'ENG102', courseName: 'Academic Writing', credits: 3, deptId: 'ENG', deptName: 'English Literature', description: 'Research and academic writing skills', sectionCount: 0 },
+    { courseId: 'CS101', courseName: 'Nhập môn Khoa học Máy tính', credits: 4, deptId: 'CS', deptName: 'Công nghệ Thông tin', description: 'Các khái niệm cơ bản về máy tính', sectionCount: 2 },
+    { courseId: 'CS201', courseName: 'Cấu trúc Dữ liệu & Giải thuật', credits: 4, deptId: 'CS', deptName: 'Công nghệ Thông tin', description: 'Cấu trúc dữ liệu và giải thuật cơ bản', sectionCount: 1 },
+    { courseId: 'CS450', courseName: 'Học Máy', credits: 4, deptId: 'CS', deptName: 'Công nghệ Thông tin', description: 'Cơ bản về học máy', sectionCount: 0 },
+    { courseId: 'MATH201', courseName: 'Đại số Tuyến tính', credits: 3, deptId: 'MATH', deptName: 'Toán học', description: 'Vector, ma trận và phép biến đổi tuyến tính', sectionCount: 1 },
+    { courseId: 'ENG102', courseName: 'Viết Học thuật', credits: 3, deptId: 'ENG', deptName: 'Văn học Anh', description: 'Kỹ năng nghiên cứu và viết học thuật', sectionCount: 0 },
 ];
 
 // ============================================
@@ -240,10 +240,10 @@ export const mockCourses: CourseDto[] = [
 // ============================================
 
 export const mockSections: SectionDto[] = [
-    { sectionId: 1, courseId: 'CS101', courseName: 'Introduction to Computer Science', semester: 'Spring2026', teacherId: 'T001', teacherName: 'Dr. Alan Turing', capacity: 50, enrolledCount: 2, status: 'Open', isGradeLocked: false, schedule: 'Mon, Wed 10:00-11:30', room: 'Science 101' },
-    { sectionId: 2, courseId: 'CS101', courseName: 'Introduction to Computer Science', semester: 'Spring2026', teacherId: 'T003', teacherName: 'Dr. Grace Hopper', capacity: 50, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Tue, Thu 14:00-15:30', room: 'Science 102' },
-    { sectionId: 3, courseId: 'CS201', courseName: 'Data Structures & Algorithms', semester: 'Spring2026', teacherId: 'T001', teacherName: 'Dr. Alan Turing', capacity: 40, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Mon, Wed, Fri 09:00-10:00', room: 'Tech Lab 201' },
-    { sectionId: 4, courseId: 'MATH201', courseName: 'Linear Algebra', semester: 'Spring2026', teacherId: 'T002', teacherName: 'Dr. Katherine Johnson', capacity: 45, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Tue, Thu 10:00-11:30', room: 'Math Hall 101' },
+    { sectionId: 1, courseId: 'CS101', courseName: 'Nhập môn Khoa học Máy tính', semester: 'HK1-2026', teacherId: 'T001', teacherName: 'TS. Nguyễn Văn Minh', capacity: 50, enrolledCount: 2, status: 'Open', isGradeLocked: false, schedule: 'Thứ 2, 4: 10:00-11:30', room: 'Phòng 101' },
+    { sectionId: 2, courseId: 'CS101', courseName: 'Nhập môn Khoa học Máy tính', semester: 'HK1-2026', teacherId: 'T003', teacherName: 'TS. Lê Văn Hùng', capacity: 50, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Thứ 3, 5: 14:00-15:30', room: 'Phòng 102' },
+    { sectionId: 3, courseId: 'CS201', courseName: 'Cấu trúc Dữ liệu & Giải thuật', semester: 'HK1-2026', teacherId: 'T001', teacherName: 'TS. Nguyễn Văn Minh', capacity: 40, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Thứ 2, 4, 6: 09:00-10:00', room: 'Phòng Lab 201' },
+    { sectionId: 4, courseId: 'MATH201', courseName: 'Đại số Tuyến tính', semester: 'HK1-2026', teacherId: 'T002', teacherName: 'TS. Trần Thị Hoa', capacity: 45, enrolledCount: 1, status: 'Open', isGradeLocked: false, schedule: 'Thứ 3, 5: 10:00-11:30', room: 'Phòng 301' },
 ];
 
 // ============================================
@@ -251,10 +251,10 @@ export const mockSections: SectionDto[] = [
 // ============================================
 
 export const mockEnrollments: EnrollmentDto[] = [
-    { enrollmentId: 1, studentId: '2024001', studentName: 'Alice Weaver', sectionId: 1, courseName: 'Introduction to Computer Science', semester: 'Spring2026', enrollDate: '2026-01-10T00:00:00Z', status: 'Enrolled', grade: { gradeId: 1, enrollmentId: 1, midterm: 85, final: 88, other: 90, gpaPoint: 3.5, letterGrade: 'B+', updatedAt: '2026-01-15T00:00:00Z', updatedBy: 'T001' } },
-    { enrollmentId: 2, studentId: '2024001', studentName: 'Alice Weaver', sectionId: 4, courseName: 'Linear Algebra', semester: 'Spring2026', enrollDate: '2026-01-10T00:00:00Z', status: 'Enrolled', grade: { gradeId: 2, enrollmentId: 2, midterm: 92, final: 90, other: 88, gpaPoint: 3.7, letterGrade: 'A-', updatedAt: '2026-01-15T00:00:00Z', updatedBy: 'T002' } },
-    { enrollmentId: 3, studentId: '2024002', studentName: 'Bob Miller', sectionId: 3, courseName: 'Data Structures & Algorithms', semester: 'Spring2026', enrollDate: '2026-01-12T00:00:00Z', status: 'Enrolled' },
-    { enrollmentId: 4, studentId: '2023015', studentName: 'Charlie Brown', sectionId: 2, courseName: 'Introduction to Computer Science', semester: 'Spring2026', enrollDate: '2026-01-08T00:00:00Z', status: 'Enrolled' },
+    { enrollmentId: 1, studentId: '2024001', studentName: 'Nguyễn Văn An', sectionId: 1, courseName: 'Nhập môn Khoa học Máy tính', semester: 'HK1-2026', enrollDate: '2026-01-10T00:00:00Z', status: 'Enrolled', grade: { gradeId: 1, enrollmentId: 1, midterm: 85, final: 88, other: 90, gpaPoint: 3.5, letterGrade: 'B+', updatedAt: '2026-01-15T00:00:00Z', updatedBy: 'T001' } },
+    { enrollmentId: 2, studentId: '2024001', studentName: 'Nguyễn Văn An', sectionId: 4, courseName: 'Đại số Tuyến tính', semester: 'HK1-2026', enrollDate: '2026-01-10T00:00:00Z', status: 'Enrolled', grade: { gradeId: 2, enrollmentId: 2, midterm: 92, final: 90, other: 88, gpaPoint: 3.7, letterGrade: 'A-', updatedAt: '2026-01-15T00:00:00Z', updatedBy: 'T002' } },
+    { enrollmentId: 3, studentId: '2024002', studentName: 'Trần Thị Bình', sectionId: 3, courseName: 'Cấu trúc Dữ liệu & Giải thuật', semester: 'HK1-2026', enrollDate: '2026-01-12T00:00:00Z', status: 'Enrolled' },
+    { enrollmentId: 4, studentId: '2023015', studentName: 'Lê Văn Cường', sectionId: 2, courseName: 'Nhập môn Khoa học Máy tính', semester: 'HK1-2026', enrollDate: '2026-01-08T00:00:00Z', status: 'Enrolled' },
 ];
 
 // ============================================

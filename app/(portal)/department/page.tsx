@@ -56,18 +56,18 @@ export default function DepartmentDashboard() {
     }, []);
 
     const quickLinks = [
-        { title: "Courses", href: "/department/courses", icon: BookOpen, count: stats?.totalCourses || 0, color: "from-blue-500 to-blue-600", bgColor: "bg-blue-500/10" },
-        { title: "Sections", href: "/department/sections", icon: Layers, count: stats?.activeSections || 0, color: "from-purple-500 to-purple-600", bgColor: "bg-purple-500/10" },
-        { title: "Students", href: "/department/students", icon: Users, count: stats?.totalStudents || 0, color: "from-emerald-500 to-emerald-600", bgColor: "bg-emerald-500/10" },
-        { title: "Enrollments", href: "/department/enrollments", icon: GraduationCap, count: stats?.totalEnrollments || 0, color: "from-amber-500 to-amber-600", bgColor: "bg-amber-500/10" },
-        { title: "Reports", href: "/department/reports", icon: BarChart3, count: null, color: "from-rose-500 to-rose-600", bgColor: "bg-rose-500/10" },
+        { title: "Môn học", href: "/department/courses", icon: BookOpen, count: stats?.totalCourses || 0, color: "from-blue-500 to-blue-600", bgColor: "bg-blue-500/10" },
+        { title: "Học phần", href: "/department/sections", icon: Layers, count: stats?.activeSections || 0, color: "from-purple-500 to-purple-600", bgColor: "bg-purple-500/10" },
+        { title: "Sinh viên", href: "/department/students", icon: Users, count: stats?.totalStudents || 0, color: "from-emerald-500 to-emerald-600", bgColor: "bg-emerald-500/10" },
+        { title: "Đăng ký học", href: "/department/enrollments", icon: GraduationCap, count: stats?.totalEnrollments || 0, color: "from-amber-500 to-amber-600", bgColor: "bg-amber-500/10" },
+        { title: "Báo cáo", href: "/department/reports", icon: BarChart3, count: null, color: "from-rose-500 to-rose-600", bgColor: "bg-rose-500/10" },
     ];
 
     const statCards = [
-        { label: "Total Courses", value: stats?.totalCourses || 0, subtext: `${stats?.activeSections || 0} active sections`, icon: BookOpen, trend: "+12%", color: "text-blue-600" },
-        { label: "Total Students", value: stats?.totalStudents || 0, subtext: "enrolled students", icon: Users, trend: "+5%", color: "text-emerald-600" },
-        { label: "Active Sections", value: stats?.activeSections || 0, subtext: "currently open", icon: Layers, trend: "+8%", color: "text-purple-600" },
-        { label: "Total Enrollments", value: stats?.totalEnrollments || 0, subtext: "all enrollments", icon: GraduationCap, trend: "+15%", color: "text-amber-600" },
+        { label: "Tổng môn học", value: stats?.totalCourses || 0, subtext: `${stats?.activeSections || 0} học phần đang mở`, icon: BookOpen, trend: "+12%", color: "text-blue-600" },
+        { label: "Tổng sinh viên", value: stats?.totalStudents || 0, subtext: "sinh viên đăng ký", icon: Users, trend: "+5%", color: "text-emerald-600" },
+        { label: "Học phần đang mở", value: stats?.activeSections || 0, subtext: "hiện đang mở", icon: Layers, trend: "+8%", color: "text-purple-600" },
+        { label: "Tổng đăng ký", value: stats?.totalEnrollments || 0, subtext: "tất cả đăng ký", icon: GraduationCap, trend: "+15%", color: "text-amber-600" },
     ];
 
     if (isLoading) {
@@ -89,14 +89,14 @@ export default function DepartmentDashboard() {
             <motion.div variants={itemVariants} className="space-y-2">
                 <div className="flex items-center gap-2">
                     <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
-                        Department Portal
+                        Cổng Khoa
                     </Badge>
                 </div>
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-                    Welcome back, <span className="text-primary">{displayName}</span>
+                    Chào mừng, <span className="text-primary">{displayName}</span>
                 </h1>
                 <p className="text-muted-foreground text-lg">
-                    Manage academic programs, sections, and student enrollments
+                    Quản lý chương trình học, học phần và đăng ký của sinh viên
                 </p>
             </motion.div>
 
@@ -142,9 +142,9 @@ export default function DepartmentDashboard() {
             {/* Quick Access */}
             <motion.div variants={itemVariants} className="space-y-4">
                 <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold">Quick Access</h2>
+                    <h2 className="text-xl font-semibold">Truy cập nhanh</h2>
                     <Button variant="ghost" size="sm" className="text-muted-foreground">
-                        View all <ArrowRight className="ml-1 h-4 w-4" />
+                        Xem tất cả <ArrowRight className="ml-1 h-4 w-4" />
                     </Button>
                 </div>
                 <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
@@ -184,8 +184,8 @@ export default function DepartmentDashboard() {
             <motion.div variants={itemVariants}>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Department Overview</CardTitle>
-                        <CardDescription>Quick summary of academic departments</CardDescription>
+                        <CardTitle>Tổng quan các Khoa</CardTitle>
+                        <CardDescription>Tóm tắt nhanh về các khoa học thuật</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -200,7 +200,7 @@ export default function DepartmentDashboard() {
                                     <div>
                                         <p className="font-medium">{dept.deptName}</p>
                                         <p className="text-sm text-muted-foreground">
-                                            {dept.studentCount || 0} students • {dept.courseCount || 0} courses
+                                            {dept.studentCount || 0} sinh viên • {dept.courseCount || 0} môn học
                                         </p>
                                     </div>
                                     <Badge variant="outline">{dept.deptId}</Badge>

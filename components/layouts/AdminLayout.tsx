@@ -57,29 +57,29 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 // Admin navigation structure
 const adminNavItems = [
     {
-        title: "Dashboard",
+        title: "Trang chủ",
         href: "/admin",
         icon: LayoutDashboard,
     },
     {
-        title: "User Management",
+        title: "Quản lý người dùng",
         icon: Users,
         children: [
-            { title: "All Users", href: "/admin/users" },
-            { title: "Students", href: "/admin/users/students" },
-            { title: "Teachers", href: "/admin/users/teachers" },
-            { title: "Staff", href: "/admin/users/staff" },
-            { title: "Roles & Permissions", href: "/admin/users/roles" },
+            { title: "Tất cả người dùng", href: "/admin/users" },
+            { title: "Sinh viên", href: "/admin/users/students" },
+            { title: "Giảng viên", href: "/admin/users/teachers" },
+            { title: "Nhân viên", href: "/admin/users/staff" },
+            { title: "Vai trò & Phân quyền", href: "/admin/users/roles" },
         ],
     },
     {
-        title: "Academic",
+        title: "Học vụ",
         icon: BookOpen,
         children: [
-            { title: "Courses", href: "/admin/courses" },
-            { title: "Departments", href: "/admin/departments" },
-            { title: "Semesters", href: "/admin/semesters" },
-            { title: "Enrollments", href: "/admin/enrollments" },
+            { title: "Môn học", href: "/admin/courses" },
+            { title: "Khoa", href: "/admin/departments" },
+            { title: "Học kỳ", href: "/admin/semesters" },
+            { title: "Đăng ký học", href: "/admin/enrollments" },
         ],
     },
 ];
@@ -122,9 +122,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                                                 <GraduationCap className="h-4 w-4 text-primary-foreground" />
                                             </div>
                                             <div className="flex flex-col gap-0.5 leading-none group-data-[collapsible=icon]:hidden">
-                                                <span className="font-semibold">Apex University</span>
+                                                <span className="font-semibold">Đại học Apex</span>
                                                 <span className="text-xs text-muted-foreground">
-                                                    Admin Panel
+                                                    Bảng quản trị
                                                 </span>
                                             </div>
                                         </Link>
@@ -136,7 +136,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                         {/* Navigation Content */}
                         <SidebarContent className="scrollbar-thin">
                             <SidebarGroup>
-                                <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+                                <SidebarGroupLabel>Điều hướng</SidebarGroupLabel>
                                 <SidebarGroupContent>
                                     <SidebarMenu>
                                         {adminNavItems.map((item) => {
@@ -213,14 +213,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
                             {/* Quick Actions */}
                             <SidebarGroup>
-                                <SidebarGroupLabel>Quick Actions</SidebarGroupLabel>
+                                <SidebarGroupLabel>Thao tác nhanh</SidebarGroupLabel>
                                 <SidebarGroupContent>
                                     <SidebarMenu>
                                         <SidebarMenuItem>
-                                            <SidebarMenuButton asChild tooltip="Add New User">
+                                            <SidebarMenuButton asChild tooltip="Thêm người dùng">
                                                 <Link href="/admin/users/new">
                                                     <UserCog className="h-4 w-4" />
-                                                    <span>Add New User</span>
+                                                    <span>Thêm người dùng</span>
                                                 </Link>
                                             </SidebarMenuButton>
                                         </SidebarMenuItem>
@@ -280,13 +280,13 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                                             <DropdownMenuItem asChild>
                                                 <Link href="/admin/profile">
                                                     <UserCog className="mr-2 h-4 w-4" />
-                                                    Profile Settings
+                                                    Cài đặt hồ sơ
                                                 </Link>
                                             </DropdownMenuItem>
                                             <DropdownMenuItem asChild>
                                                 <Link href="/admin/settings/security">
                                                     <Shield className="mr-2 h-4 w-4" />
-                                                    Security
+                                                    Bảo mật
                                                 </Link>
                                             </DropdownMenuItem>
                                             <DropdownMenuSeparator />
@@ -295,7 +295,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                                                 onClick={handleLogout}
                                             >
                                                 <LogOut className="mr-2 h-4 w-4" />
-                                                Log out
+                                                Đăng xuất
                                             </DropdownMenuItem>
                                         </DropdownMenuContent>
                                     </DropdownMenu>
@@ -332,10 +332,10 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                                     </button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end" className="w-80">
-                                    <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                                    <DropdownMenuLabel>Thông báo</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <div className="p-2 text-sm text-muted-foreground text-center">
-                                        No new notifications
+                                        Không có thông báo mới
                                     </div>
                                 </DropdownMenuContent>
                             </DropdownMenu>

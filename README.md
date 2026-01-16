@@ -1,53 +1,53 @@
-# University Management System
+# Hệ Thống Quản Lý Đại Học
 
-A full-stack university management application with a Next.js frontend and C# ASP.NET Core backend.
+Ứng dụng quản lý đại học full-stack với giao diện Next.js và backend C# ASP.NET Core.
 
-## 🚀 Quick Start (Frontend Only - Mock Data)
+## 🚀 Khởi Động Nhanh (Chỉ Frontend - Dữ Liệu Mẫu)
 
-No backend setup required! The frontend runs with mock data by default.
+Không cần cài đặt backend! Frontend chạy với dữ liệu mẫu mặc định.
 
 ```bash
-# Install dependencies
+# Cài đặt dependencies
 npm install
 
-# Run the development server
+# Chạy server phát triển
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Mở [http://localhost:3000](http://localhost:3000) trên trình duyệt.
 
-### Demo Credentials
+### Tài Khoản Demo
 
-| Username | Password | Role |
-|----------|----------|------|
-| `admin` | `password123` | Admin |
-| `department` | `password123` | Department Staff |
-| `turing` | `password123` | Teacher (CS) |
-| `johnson` | `password123` | Teacher (Math) |
-| `alice` | `password123` | Student |
-| `bob` | `password123` | Student |
+| Tên đăng nhập | Mật khẩu | Vai trò |
+|---------------|----------|---------|
+| `admin` | `password123` | Quản trị viên |
+| `department` | `password123` | Nhân viên Khoa |
+| `turing` | `password123` | Giảng viên (CNTT) |
+| `johnson` | `password123` | Giảng viên (Toán) |
+| `alice` | `password123` | Sinh viên |
+| `bob` | `password123` | Sinh viên |
 
 ---
 
-## 📁 Project Structure
+## 📁 Cấu Trúc Dự Án
 
 ```
 university-app/
-├── app/                    # Next.js App Router pages
-│   ├── (admin)/           # Admin panel routes
-│   ├── (auth)/            # Login/Register pages
-│   └── (portal)/          # Student/Teacher/Department portals
-├── components/            # React components
-│   ├── layouts/           # Layout components (Navbar, Sidebar)
-│   ├── ui/                # UI components (shadcn/ui)
-│   └── shared/            # Shared components
-├── lib/                   # Utilities and API client
-│   ├── api-client.ts      # API client with mock data fallback
-│   ├── auth-context.tsx   # Authentication context
-│   └── mock-api-data.ts   # Mock data for testing
-├── backend/               # C# ASP.NET Core API
-│   ├── UniversityAPI/     # API project
-│   └── database/          # SQL scripts
+├── app/                    # Trang Next.js App Router
+│   ├── (admin)/           # Trang quản trị
+│   ├── (auth)/            # Trang đăng nhập/đăng ký
+│   └── (portal)/          # Cổng sinh viên/giảng viên/khoa
+├── components/            # Các component React
+│   ├── layouts/           # Layout (Navbar, Sidebar)
+│   ├── ui/                # Component UI (shadcn/ui)
+│   └── shared/            # Component dùng chung
+├── lib/                   # Tiện ích và API client
+│   ├── api-client.ts      # API client với dữ liệu mẫu
+│   ├── auth-context.tsx   # Context xác thực
+│   └── mock-api-data.ts   # Dữ liệu mẫu để test
+├── backend/               # API C# ASP.NET Core
+│   ├── UniversityAPI/     # Dự án API
+│   └── database/          # Script SQL
 └── hooks/                 # Custom React hooks
 ```
 
@@ -55,64 +55,64 @@ university-app/
 
 ## 🖥️ Frontend
 
-### Tech Stack
+### Công Nghệ Sử Dụng
 - **Framework**: Next.js 16 (App Router)
-- **UI**: shadcn/ui + Tailwind CSS
+- **Giao diện**: shadcn/ui + Tailwind CSS
 - **Animation**: Framer Motion
 - **State**: React Context
 
-### Running Frontend
+### Chạy Frontend
 
 ```bash
-npm run dev      # Development (http://localhost:3000)
-npm run build    # Production build
-npm run start    # Start production server
+npm run dev      # Phát triển (http://localhost:3000)
+npm run build    # Build production
+npm run start    # Chạy server production
 ```
 
-### Environment Variables
+### Biến Môi Trường
 
-Create `.env.local` for production:
+Tạo file `.env.local` cho production:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
-### Switching to Real Backend
+### Chuyển Sang Backend Thật
 
-Edit `lib/api-client.ts`:
+Sửa file `lib/api-client.ts`:
 
 ```typescript
-const USE_MOCK_DATA = false;  // Change from true to false
+const USE_MOCK_DATA = false;  // Đổi từ true sang false
 ```
 
 ---
 
-## ⚙️ Backend (Optional)
+## ⚙️ Backend (Tùy Chọn)
 
-### Prerequisites
+### Yêu Cầu
 
 1. [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 2. [MySQL 8.0+](https://dev.mysql.com/downloads/)
 
-### Database Setup
+### Cài Đặt Database
 
-1. Start MySQL Server
+1. Khởi động MySQL Server
 
-2. Run the schema script:
+2. Chạy script tạo database:
 ```bash
 mysql -u root -p < backend/database/schema.sql
 ```
 
-3. Update connection string in `backend/UniversityAPI/appsettings.json`:
+3. Cập nhật connection string trong `backend/UniversityAPI/appsettings.json`:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Port=3306;Database=university_db;User=root;Password=YOUR_PASSWORD;"
+    "DefaultConnection": "Server=localhost;Port=3306;Database=university_db;User=root;Password=MẬT_KHẨU_CỦA_BẠN;"
   }
 }
 ```
 
-### Running Backend
+### Chạy Backend
 
 ```bash
 cd backend/UniversityAPI
@@ -120,110 +120,110 @@ dotnet restore
 dotnet run
 ```
 
-API runs at: `http://localhost:5000`
+API chạy tại: `http://localhost:5000`
 
 Swagger UI: `http://localhost:5000/swagger`
 
-### API Endpoints
+### Các Endpoint API
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/login` | User login |
-| POST | `/api/auth/register` | User registration |
-| GET | `/api/auth/me` | Get current user |
-| GET/POST/PUT/DELETE | `/api/departments` | Departments CRUD |
-| GET/POST/PUT/DELETE | `/api/classes` | Classes CRUD |
-| GET/POST/PUT/DELETE | `/api/students` | Students CRUD |
-| GET/POST/PUT/DELETE | `/api/teachers` | Teachers CRUD |
-| GET/POST/PUT/DELETE | `/api/courses` | Courses CRUD |
-| GET/POST/PUT/DELETE | `/api/sections` | Sections CRUD |
-| GET/POST/PUT/DELETE | `/api/enrollments` | Enrollments CRUD |
-| GET/POST | `/api/grades` | Grades management |
-| GET | `/api/stats/dashboard` | Dashboard statistics |
-
----
-
-## 🗄️ Database Schema
-
-See [DATABASE_SCHEMA.md](backend/DATABASE_SCHEMA.md) for full documentation.
-
-### Tables Overview
-
-| Table | Description |
-|-------|-------------|
-| `departments` | Academic departments (CS, MATH, etc.) |
-| `classes` | Student class groups by cohort year |
-| `accounts` | User authentication and roles |
-| `students` | Student records |
-| `teachers` | Teacher/faculty records |
-| `courses` | Course catalog |
-| `sections` | Course sections per semester |
-| `enrollments` | Student-section enrollments |
-| `grades` | Student grades (midterm, final, GPA) |
-
-### Grade Calculation
-
-| Weight | Component |
-|--------|-----------|
-| 30% | Midterm |
-| 50% | Final |
-| 20% | Other |
+| Phương thức | Endpoint | Mô tả |
+|-------------|----------|-------|
+| POST | `/api/auth/login` | Đăng nhập |
+| POST | `/api/auth/register` | Đăng ký |
+| GET | `/api/auth/me` | Lấy thông tin user hiện tại |
+| GET/POST/PUT/DELETE | `/api/departments` | CRUD Khoa |
+| GET/POST/PUT/DELETE | `/api/classes` | CRUD Lớp học |
+| GET/POST/PUT/DELETE | `/api/students` | CRUD Sinh viên |
+| GET/POST/PUT/DELETE | `/api/teachers` | CRUD Giảng viên |
+| GET/POST/PUT/DELETE | `/api/courses` | CRUD Môn học |
+| GET/POST/PUT/DELETE | `/api/sections` | CRUD Lớp học phần |
+| GET/POST/PUT/DELETE | `/api/enrollments` | CRUD Đăng ký học |
+| GET/POST | `/api/grades` | Quản lý điểm |
+| GET | `/api/stats/dashboard` | Thống kê tổng quan |
 
 ---
 
-## 👥 User Roles
+## 🗄️ Cấu Trúc Database
 
-| Role | Access |
-|------|--------|
-| **Admin** | Full system access, user management |
-| **Department** | Manage courses, sections, students, enrollments |
-| **Teacher** | View assigned sections, manage grades |
-| **Student** | View courses, enrollments, grades |
+Xem [DATABASE_SCHEMA.md](backend/DATABASE_SCHEMA.md) để biết chi tiết.
+
+### Tổng Quan Các Bảng
+
+| Bảng | Mô tả |
+|------|-------|
+| `departments` | Khoa (CNTT, Toán, v.v.) |
+| `classes` | Lớp sinh viên theo khóa |
+| `accounts` | Tài khoản và phân quyền |
+| `students` | Thông tin sinh viên |
+| `teachers` | Thông tin giảng viên |
+| `courses` | Danh mục môn học |
+| `sections` | Lớp học phần theo học kỳ |
+| `enrollments` | Đăng ký học phần |
+| `grades` | Điểm (giữa kỳ, cuối kỳ, GPA) |
+
+### Công Thức Tính Điểm
+
+| Trọng số | Thành phần |
+|----------|------------|
+| 30% | Giữa kỳ |
+| 50% | Cuối kỳ |
+| 20% | Khác |
 
 ---
 
-## 🧪 Testing Without Backend
+## 👥 Phân Quyền Người Dùng
 
-The frontend includes complete mock data:
-
-- **5 Departments**: CS, MATH, PHYS, ENG, BIO
-- **4 Classes**: CS2024A, CS2024B, MATH2024, PHYS2023
-- **3 Students**: Alice, Bob, Charlie (with enrollments & grades)
-- **3 Teachers**: Turing, Johnson, Hopper
-- **5 Courses**: CS101, CS201, CS450, MATH201, ENG102
-- **4 Sections**: Spring 2026 offerings
-
-All CRUD operations work in mock mode (data persists in memory during session).
+| Vai trò | Quyền hạn |
+|---------|-----------|
+| **Quản trị viên** | Toàn quyền hệ thống, quản lý người dùng |
+| **Khoa** | Quản lý môn học, lớp học phần, sinh viên, đăng ký học |
+| **Giảng viên** | Xem lớp được phân công, quản lý điểm |
+| **Sinh viên** | Xem môn học, đăng ký, điểm |
 
 ---
 
-## 📝 Scripts
+## 🧪 Test Không Cần Backend
+
+Frontend đã có sẵn dữ liệu mẫu đầy đủ:
+
+- **5 Khoa**: CNTT, Toán, Vật lý, Văn học, Sinh học
+- **4 Lớp**: CS2024A, CS2024B, MATH2024, PHYS2023
+- **3 Sinh viên**: Alice, Bob, Charlie (có đăng ký & điểm)
+- **3 Giảng viên**: Turing, Johnson, Hopper
+- **5 Môn học**: CS101, CS201, CS450, MATH201, ENG102
+- **4 Lớp học phần**: Học kỳ Xuân 2026
+
+Tất cả thao tác CRUD hoạt động ở chế độ mock (dữ liệu lưu trong bộ nhớ trong phiên làm việc).
+
+---
+
+## 📝 Các Lệnh
 
 ```bash
-npm run dev       # Start development server
-npm run build     # Build for production
-npm run start     # Start production server
-npm run lint      # Run ESLint
+npm run dev       # Khởi động server phát triển
+npm run build     # Build cho production
+npm run start     # Chạy server production
+npm run lint      # Chạy ESLint
 ```
 
 ---
 
-## 🛠️ Development
+## 🛠️ Phát Triển
 
-### Adding New Pages
+### Thêm Trang Mới
 
-1. Create page in `app/` directory following Next.js App Router conventions
-2. Use existing layouts from `components/layouts/`
-3. Use API client from `lib/api-client.ts`
+1. Tạo trang trong thư mục `app/` theo quy ước Next.js App Router
+2. Sử dụng layout có sẵn từ `components/layouts/`
+3. Sử dụng API client từ `lib/api-client.ts`
 
-### Adding New API Endpoints
+### Thêm API Endpoint Mới
 
-1. Add types to `lib/api-client.ts`
-2. Add mock data to `lib/mock-api-data.ts`
-3. Add API methods with mock fallback
+1. Thêm types vào `lib/api-client.ts`
+2. Thêm dữ liệu mẫu vào `lib/mock-api-data.ts`
+3. Thêm phương thức API với mock fallback
 
 ---
 
-## 📄 License
+## 📄 Giấy Phép
 
 MIT

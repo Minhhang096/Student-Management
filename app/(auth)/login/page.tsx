@@ -34,16 +34,16 @@ export default function LoginPage() {
             });
 
             if (result.success && result.user) {
-                toast.success("Login successful!");
+                toast.success("Đăng nhập thành công!");
                 const dashboardPath = getRoleDashboardPath(result.user.role);
                 setTimeout(() => {
                     router.push(dashboardPath);
                 }, 500);
             } else {
-                toast.error(result.message || "Login failed");
+                toast.error(result.message || "Đăng nhập thất bại");
             }
         } catch (error) {
-            toast.error("An error occurred during login");
+            toast.error("Đã xảy ra lỗi khi đăng nhập");
             console.error(error);
         } finally {
             setIsSubmitting(false);
@@ -57,10 +57,16 @@ export default function LoginPage() {
             department: { username: "department", password: "password123" },
             admin: { username: "admin", password: "password123" },
         };
+        const roleNames: Record<string, string> = {
+            student: "Sinh viên",
+            teacher: "Giảng viên", 
+            department: "Khoa",
+            admin: "Quản trị viên",
+        };
         const cred = credentials[role as keyof typeof credentials];
         if (cred) {
             setFormData(cred);
-            toast.info(`Demo credentials filled for ${role}`);
+            toast.info(`Đã điền thông tin demo cho ${roleNames[role]}`);
         }
     };
 
@@ -83,23 +89,23 @@ export default function LoginPage() {
                         </div>
                     </motion.div>
                     <CardTitle className="text-2xl font-bold tracking-tight">
-                        Welcome Back
+                        Chào mừng trở lại
                     </CardTitle>
                     <CardDescription className="text-base">
-                        Sign in to access your Apex University account
+                        Đăng nhập để truy cập tài khoản Đại học Apex
                     </CardDescription>
                 </CardHeader>
 
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="username">Username</Label>
+                            <Label htmlFor="username">Tên đăng nhập</Label>
                             <div className="relative">
                                 <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                                 <Input
                                     id="username"
                                     type="text"
-                                    placeholder="Enter your username"
+                                    placeholder="Nhập tên đăng nhập"
                                     className="pl-10"
                                     value={formData.username}
                                     onChange={(e) => setFormData({ ...formData, username: e.target.value })}
@@ -111,12 +117,12 @@ export default function LoginPage() {
 
                         <div className="space-y-2">
                             <div className="flex items-center justify-between">
-                                <Label htmlFor="password">Password</Label>
+                                <Label htmlFor="password">Mật khẩu</Label>
                                 <Link
                                     href="/forgot-password"
                                     className="text-xs text-primary hover:underline"
                                 >
-                                    Forgot password?
+                                    Quên mật khẩu?
                                 </Link>
                             </div>
                             <div className="relative">
@@ -154,10 +160,10 @@ export default function LoginPage() {
                             {isSubmitting ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Signing in...
+                                    Đang đăng nhập...
                                 </>
                             ) : (
-                                "Sign In"
+                                "Đăng nhập"
                             )}
                         </Button>
                     </form>
@@ -165,7 +171,7 @@ export default function LoginPage() {
                     <div className="mt-6">
                         <Separator className="my-4" />
                         <p className="text-center text-sm text-muted-foreground mb-3">
-                            Demo Accounts (for testing)
+                            Tài khoản Demo (để thử nghiệm)
                         </p>
                         <div className="grid grid-cols-2 gap-2">
                             <Button
@@ -176,7 +182,7 @@ export default function LoginPage() {
                                 disabled={isSubmitting}
                                 className="transition-all hover:scale-105"
                             >
-                                Student
+                                Sinh viên
                             </Button>
                             <Button
                                 type="button"
@@ -186,7 +192,7 @@ export default function LoginPage() {
                                 disabled={isSubmitting}
                                 className="transition-all hover:scale-105"
                             >
-                                Teacher
+                                Giảng viên
                             </Button>
                             <Button
                                 type="button"
@@ -196,7 +202,7 @@ export default function LoginPage() {
                                 disabled={isSubmitting}
                                 className="transition-all hover:scale-105"
                             >
-                                Department
+                                Khoa
                             </Button>
                             <Button
                                 type="button"
@@ -206,7 +212,7 @@ export default function LoginPage() {
                                 disabled={isSubmitting}
                                 className="transition-all hover:scale-105"
                             >
-                                Admin
+                                Quản trị
                             </Button>
                         </div>
                     </div>
@@ -215,13 +221,13 @@ export default function LoginPage() {
                 <CardFooter className="flex-col space-y-2">
                     <Separator />
                     <p className="text-sm text-muted-foreground text-center pt-2">
-                        Don&apos;t have an account?{" "}
+                        Chưa có tài khoản?{" "}
                         <Link href="/register" className="text-primary hover:underline font-medium">
-                            Register here
+                            Đăng ký tại đây
                         </Link>
                     </p>
                     <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                        ← Back to home
+                        ← Về trang chủ
                     </Link>
                 </CardFooter>
             </Card>

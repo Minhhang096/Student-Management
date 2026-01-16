@@ -8,10 +8,10 @@ import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 export function Header() {
     const navItems = [
-        { title: "About", href: "#about" },
-        { title: "Programs", href: "#programs" },
-        { title: "Admissions", href: "#admissions" },
-        { title: "Campus Life", href: "#campus" },
+        { title: "Giới thiệu", href: "#about" },
+        { title: "Chương trình", href: "#programs" },
+        { title: "Tuyển sinh", href: "#admissions" },
+        { title: "Đời sống", href: "#campus" },
     ];
 
     return (
@@ -23,7 +23,7 @@ export function Header() {
                         <GraduationCap className="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div>
-                        <span className="text-lg font-bold tracking-tight">Apex University</span>
+                        <span className="text-lg font-bold tracking-tight">Đại học Apex</span>
                     </div>
                 </Link>
 
@@ -45,10 +45,10 @@ export function Header() {
                     <ThemeToggle />
                     <div className="hidden md:flex items-center gap-2">
                         <Button variant="ghost" asChild>
-                            <Link href="/login">Sign In</Link>
+                            <Link href="/login">Đăng nhập</Link>
                         </Button>
                         <Button asChild>
-                            <Link href="/register">Apply Now</Link>
+                            <Link href="/register">Đăng ký ngay</Link>
                         </Button>
                     </div>
 
@@ -72,10 +72,10 @@ export function Header() {
                                 ))}
                                 <div className="flex flex-col gap-2 mt-4">
                                     <Button variant="outline" asChild className="w-full">
-                                        <Link href="/login">Sign In</Link>
+                                        <Link href="/login">Đăng nhập</Link>
                                     </Button>
                                     <Button asChild className="w-full">
-                                        <Link href="/register">Apply Now</Link>
+                                        <Link href="/register">Đăng ký ngay</Link>
                                     </Button>
                                 </div>
                             </div>

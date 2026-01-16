@@ -23,7 +23,7 @@ export function Hero() {
                     >
                         <Badge variant="outline" className="px-4 py-1.5 text-sm border-primary/20 bg-primary/5">
                             <Sparkles className="mr-2 h-3.5 w-3.5" />
-                            Ranked #1 in Academic Excellence
+                            Xếp hạng #1 về Chất lượng Giáo dục
                         </Badge>
                     </motion.div>
 
@@ -34,10 +34,10 @@ export function Hero() {
                         transition={{ duration: 0.5, delay: 0.1 }}
                         className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
                     >
-                        Excellence in{" "}
-                        <span className="text-primary">Education</span>
+                        Xuất sắc trong{" "}
+                        <span className="text-primary">Giáo dục</span>
                         <br />
-                        Starts Here
+                        Bắt đầu từ đây
                     </motion.h1>
 
                     {/* Subheadline */}
@@ -47,7 +47,7 @@ export function Hero() {
                         transition={{ duration: 0.5, delay: 0.2 }}
                         className="mx-auto max-w-2xl text-lg text-muted-foreground sm:text-xl md:text-2xl"
                     >
-                        Join a community of scholars, innovators, and leaders shaping the future through world-class education and research.
+                        Tham gia cộng đồng học giả, nhà đổi mới và lãnh đạo đang định hình tương lai thông qua giáo dục và nghiên cứu đẳng cấp thế giới.
                     </motion.p>
 
                     {/* CTA Buttons */}
@@ -59,12 +59,12 @@ export function Hero() {
                     >
                         <Button asChild size="lg" className="w-full sm:w-auto group">
                             <Link href="/register">
-                                Apply Now
+                                Đăng ký ngay
                                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </Link>
                         </Button>
                         <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                            <Link href="#programs">Explore Programs</Link>
+                            <Link href="#programs">Khám phá chương trình</Link>
                         </Button>
                     </motion.div>
 
@@ -76,10 +76,10 @@ export function Hero() {
                         className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-12 md:pt-16"
                     >
                         {[
-                            { value: "15,000+", label: "Students" },
-                            { value: "1,200+", label: "Faculty" },
-                            { value: "150+", label: "Programs" },
-                            { value: "95%", label: "Employment Rate" },
+                            { value: "15,000+", label: "Sinh viên" },
+                            { value: "1,200+", label: "Giảng viên" },
+                            { value: "150+", label: "Chương trình" },
+                            { value: "95%", label: "Tỷ lệ việc làm" },
                         ].map((stat, index) => (
                             <motion.div
                                 key={stat.label}

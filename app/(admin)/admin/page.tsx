@@ -48,10 +48,10 @@ export default function AdminDashboard() {
     }, []);
 
     const statCards = [
-        { title: "Total Students", value: stats?.totalStudents?.toString() || "0", icon: GraduationCap, color: "text-blue-500", bgColor: "bg-blue-500/10" },
-        { title: "Total Teachers", value: stats?.totalTeachers?.toString() || "0", icon: Users, color: "text-purple-500", bgColor: "bg-purple-500/10" },
-        { title: "Total Courses", value: stats?.totalCourses?.toString() || "0", icon: BookOpen, color: "text-green-500", bgColor: "bg-green-500/10" },
-        { title: "Departments", value: stats?.totalDepartments?.toString() || "0", icon: Building2, color: "text-amber-500", bgColor: "bg-amber-500/10" },
+        { title: "Tổng sinh viên", value: stats?.totalStudents?.toString() || "0", icon: GraduationCap, color: "text-blue-500", bgColor: "bg-blue-500/10" },
+        { title: "Tổng giảng viên", value: stats?.totalTeachers?.toString() || "0", icon: Users, color: "text-purple-500", bgColor: "bg-purple-500/10" },
+        { title: "Tổng môn học", value: stats?.totalCourses?.toString() || "0", icon: BookOpen, color: "text-green-500", bgColor: "bg-green-500/10" },
+        { title: "Số khoa", value: stats?.totalDepartments?.toString() || "0", icon: Building2, color: "text-amber-500", bgColor: "bg-amber-500/10" },
     ];
 
     if (isLoading) {
@@ -71,13 +71,13 @@ export default function AdminDashboard() {
         >
             <motion.div variants={item} className="space-y-2">
                 <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
-                    Admin Panel
+                    Bảng quản trị
                 </Badge>
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-                    Welcome back, <span className="text-primary">{displayName}</span>
+                    Chào mừng, <span className="text-primary">{displayName}</span>
                 </h1>
                 <p className="text-muted-foreground mt-2 text-base md:text-lg">
-                    System overview and administrative controls.
+                    Tổng quan hệ thống và điều khiển quản trị.
                 </p>
             </motion.div>
 
@@ -113,26 +113,26 @@ export default function AdminDashboard() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle>System Status</CardTitle>
-                            <CardDescription>Current system health</CardDescription>
+                            <CardTitle>Trạng thái hệ thống</CardTitle>
+                            <CardDescription>Sức khỏe hệ thống hiện tại</CardDescription>
                         </div>
                         <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
-                            <Activity className="h-3 w-3 mr-1" /> Healthy
+                            <Activity className="h-3 w-3 mr-1" /> Tốt
                         </Badge>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">Database Connection</span>
-                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">Connected</Badge>
+                                <span className="text-sm">Kết nối Database</span>
+                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">Đã kết nối</Badge>
                             </div>
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">API Status</span>
-                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">Operational</Badge>
+                                <span className="text-sm">Trạng thái API</span>
+                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">Hoạt động</Badge>
                             </div>
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">Authentication</span>
-                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">Secure</Badge>
+                                <span className="text-sm">Xác thực</span>
+                                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600">An toàn</Badge>
                             </div>
                         </div>
                     </CardContent>
@@ -141,26 +141,26 @@ export default function AdminDashboard() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle>Security</CardTitle>
-                            <CardDescription>Security overview</CardDescription>
+                            <CardTitle>Bảo mật</CardTitle>
+                            <CardDescription>Tổng quan bảo mật</CardDescription>
                         </div>
                         <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
-                            <Shield className="h-3 w-3 mr-1" /> Secure
+                            <Shield className="h-3 w-3 mr-1" /> An toàn
                         </Badge>
                     </CardHeader>
                     <CardContent>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">Active Sessions</span>
+                                <span className="text-sm">Phiên đang hoạt động</span>
                                 <Badge variant="outline">12</Badge>
                             </div>
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">Failed Logins (24h)</span>
+                                <span className="text-sm">Đăng nhập thất bại (24h)</span>
                                 <Badge variant="outline">3</Badge>
                             </div>
                             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
-                                <span className="text-sm">Last Security Scan</span>
-                                <Badge variant="outline">Today</Badge>
+                                <span className="text-sm">Quét bảo mật lần cuối</span>
+                                <Badge variant="outline">Hôm nay</Badge>
                             </div>
                         </div>
                     </CardContent>
@@ -170,37 +170,37 @@ export default function AdminDashboard() {
             <motion.div variants={item}>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Quick Actions</CardTitle>
-                        <CardDescription>Administrative controls and management</CardDescription>
+                        <CardTitle>Thao tác nhanh</CardTitle>
+                        <CardDescription>Điều khiển và quản lý hệ thống</CardDescription>
                     </CardHeader>
                     <CardContent className="text-muted-foreground">
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                             <Link href="/admin/users">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
                                     <Users className="h-8 w-8 text-primary mb-3" />
-                                    <h3 className="font-medium mb-1">User Management</h3>
-                                    <p className="text-sm text-muted-foreground">Manage user accounts</p>
+                                    <h3 className="font-medium mb-1">Quản lý người dùng</h3>
+                                    <p className="text-sm text-muted-foreground">Quản lý tài khoản người dùng</p>
                                 </div>
                             </Link>
                             <Link href="/admin/departments">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
                                     <Building2 className="h-8 w-8 text-primary mb-3" />
-                                    <h3 className="font-medium mb-1">Departments</h3>
-                                    <p className="text-sm text-muted-foreground">Manage departments</p>
+                                    <h3 className="font-medium mb-1">Khoa</h3>
+                                    <p className="text-sm text-muted-foreground">Quản lý các khoa</p>
                                 </div>
                             </Link>
                             <Link href="/admin/courses">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
                                     <BookOpen className="h-8 w-8 text-primary mb-3" />
-                                    <h3 className="font-medium mb-1">Courses</h3>
-                                    <p className="text-sm text-muted-foreground">Manage course catalog</p>
+                                    <h3 className="font-medium mb-1">Môn học</h3>
+                                    <p className="text-sm text-muted-foreground">Quản lý danh mục môn học</p>
                                 </div>
                             </Link>
                             <Link href="/admin/users/roles">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
                                     <Shield className="h-8 w-8 text-primary mb-3" />
-                                    <h3 className="font-medium mb-1">Roles & Permissions</h3>
-                                    <p className="text-sm text-muted-foreground">Manage access control</p>
+                                    <h3 className="font-medium mb-1">Vai trò & Phân quyền</h3>
+                                    <p className="text-sm text-muted-foreground">Quản lý quyền truy cập</p>
                                 </div>
                             </Link>
                         </div>

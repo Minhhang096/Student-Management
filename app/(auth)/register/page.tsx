@@ -39,20 +39,20 @@ export default function RegisterPage() {
     const handleNext = () => {
         if (step === 1) {
             if (!formData.email || !formData.password || !formData.confirmPassword) {
-                toast.error("Please fill in all fields");
+                toast.error("Vui lòng điền đầy đủ thông tin");
                 return;
             }
             if (formData.password !== formData.confirmPassword) {
-                toast.error("Passwords do not match");
+                toast.error("Mật khẩu không khớp");
                 return;
             }
             if (formData.password.length < 8) {
-                toast.error("Password must be at least 8 characters");
+                toast.error("Mật khẩu phải có ít nhất 8 ký tự");
                 return;
             }
         }
         if (step === 2 && !formData.role) {
-            toast.error("Please select a role");
+            toast.error("Vui lòng chọn vai trò");
             return;
         }
         setStep(step + 1);
@@ -62,7 +62,7 @@ export default function RegisterPage() {
         e.preventDefault();
 
         if (!formData.firstName || !formData.lastName || !formData.dateOfBirth) {
-            toast.error("Please fill in all profile fields");
+            toast.error("Vui lòng điền đầy đủ thông tin hồ sơ");
             return;
         }
 
@@ -96,15 +96,15 @@ export default function RegisterPage() {
             });
 
             if (result.success) {
-                toast.success(result.message || "Registration successful!");
+                toast.success(result.message || "Đăng ký thành công!");
                 setTimeout(() => {
                     router.push("/login");
                 }, 1500);
             } else {
-                toast.error(result.message || "Registration failed");
+                toast.error(result.message || "Đăng ký thất bại");
             }
         } catch (error) {
-            toast.error("An error occurred during registration");
+            toast.error("Đã xảy ra lỗi khi đăng ký");
             console.error(error);
         } finally {
             setIsSubmitting(false);
@@ -120,10 +120,10 @@ export default function RegisterPage() {
                     </div>
                 </div>
                 <CardTitle className="text-2xl font-bold tracking-tight">
-                    Create Account
+                    Tạo tài khoản
                 </CardTitle>
                 <CardDescription className="text-base">
-                    Join Apex University - Step {step} of 3
+                    Tham gia Đại học Apex - Bước {step} / 3
                 </CardDescription>
             </CardHeader>
 
@@ -156,13 +156,13 @@ export default function RegisterPage() {
                 {step === 1 && (
                     <form onSubmit={(e) => { e.preventDefault(); handleNext(); }} className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="email">Email Address</Label>
+                            <Label htmlFor="email">Địa chỉ Email</Label>
                             <div className="relative">
                                 <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                                 <Input
                                     id="email"
                                     type="email"
-                                    placeholder="john.smith@university.edu"
+                                    placeholder="nguyen.van.a@university.edu"
                                     className="pl-10"
                                     value={formData.email}
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -172,7 +172,7 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">Mật khẩu</Label>
                             <div className="relative">
                                 <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                                 <Input
@@ -195,7 +195,7 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="confirmPassword">Confirm Password</Label>
+                            <Label htmlFor="confirmPassword">Xác nhận mật khẩu</Label>
                             <div className="relative">
                                 <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                                 <Input
@@ -213,7 +213,7 @@ export default function RegisterPage() {
                         </div>
 
                         <Button type="submit" className="w-full" size="lg">
-                            Continue
+                            Tiếp tục
                         </Button>
                     </form>
                 )}
@@ -222,31 +222,31 @@ export default function RegisterPage() {
                 {step === 2 && (
                     <form onSubmit={(e) => { e.preventDefault(); handleNext(); }} className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="role">Select Your Role</Label>
+                            <Label htmlFor="role">Chọn vai trò của bạn</Label>
                             <Select
                                 value={formData.role}
                                 onValueChange={(value) => setFormData({ ...formData, role: value as UserRole })}
                             >
                                 <SelectTrigger id="role">
-                                    <SelectValue placeholder="Choose a role" />
+                                    <SelectValue placeholder="Chọn vai trò" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="Student">Student</SelectItem>
-                                    <SelectItem value="Teacher">Teacher</SelectItem>
-                                    <SelectItem value="Department">Department Staff</SelectItem>
+                                    <SelectItem value="Student">Sinh viên</SelectItem>
+                                    <SelectItem value="Teacher">Giảng viên</SelectItem>
+                                    <SelectItem value="Department">Nhân viên Khoa</SelectItem>
                                 </SelectContent>
                             </Select>
                             <p className="text-xs text-muted-foreground mt-2">
-                                Note: Admin accounts are created by existing administrators
+                                Lưu ý: Tài khoản Quản trị viên được tạo bởi quản trị viên hiện có
                             </p>
                         </div>
 
                         <div className="flex gap-2">
                             <Button type="button" variant="outline" onClick={() => setStep(1)} className="flex-1">
-                                Back
+                                Quay lại
                             </Button>
                             <Button type="submit" className="flex-1">
-                                Continue
+                                Tiếp tục
                             </Button>
                         </div>
                     </form>
@@ -257,10 +257,10 @@ export default function RegisterPage() {
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="grid grid-cols-2 gap-3">
                             <div className="space-y-2">
-                                <Label htmlFor="firstName">First Name</Label>
+                                <Label htmlFor="firstName">Họ</Label>
                                 <Input
                                     id="firstName"
-                                    placeholder="John"
+                                    placeholder="Nguyễn"
                                     value={formData.firstName}
                                     onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                                     required
@@ -268,10 +268,10 @@ export default function RegisterPage() {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="lastName">Last Name</Label>
+                                <Label htmlFor="lastName">Tên</Label>
                                 <Input
                                     id="lastName"
-                                    placeholder="Smith"
+                                    placeholder="Văn A"
                                     value={formData.lastName}
                                     onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                                     required
@@ -281,7 +281,7 @@ export default function RegisterPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="dateOfBirth">Date of Birth</Label>
+                            <Label htmlFor="dateOfBirth">Ngày sinh</Label>
                             <Input
                                 id="dateOfBirth"
                                 type="date"
@@ -295,10 +295,10 @@ export default function RegisterPage() {
                         {formData.role === "Student" && (
                             <>
                                 <div className="space-y-2">
-                                    <Label htmlFor="major">Major</Label>
+                                    <Label htmlFor="major">Ngành học</Label>
                                     <Input
                                         id="major"
-                                        placeholder="e.g., Computer Science"
+                                        placeholder="VD: Công nghệ Thông tin"
                                         value={formData.major}
                                         onChange={(e) => setFormData({ ...formData, major: e.target.value })}
                                         required
@@ -311,10 +311,10 @@ export default function RegisterPage() {
                         {(formData.role === "Teacher" || formData.role === "Department") && (
                             <>
                                 <div className="space-y-2">
-                                    <Label htmlFor="department">Department</Label>
+                                    <Label htmlFor="department">Khoa</Label>
                                     <Input
                                         id="department"
-                                        placeholder="e.g., Computer Science"
+                                        placeholder="VD: Công nghệ Thông tin"
                                         value={formData.department}
                                         onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                                         required
@@ -322,10 +322,10 @@ export default function RegisterPage() {
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="officeLocation">Office Location</Label>
+                                    <Label htmlFor="officeLocation">Văn phòng</Label>
                                     <Input
                                         id="officeLocation"
-                                        placeholder="e.g., Science Building, Room 301"
+                                        placeholder="VD: Tòa nhà Khoa học, Phòng 301"
                                         value={formData.officeLocation}
                                         onChange={(e) => setFormData({ ...formData, officeLocation: e.target.value })}
                                         required
@@ -343,16 +343,16 @@ export default function RegisterPage() {
                                 className="flex-1"
                                 disabled={isSubmitting}
                             >
-                                Back
+                                Quay lại
                             </Button>
                             <Button type="submit" className="flex-1" disabled={isSubmitting}>
                                 {isSubmitting ? (
                                     <>
                                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                        Creating...
+                                        Đang tạo...
                                     </>
                                 ) : (
-                                    "Create Account"
+                                    "Tạo tài khoản"
                                 )}
                             </Button>
                         </div>
@@ -363,13 +363,13 @@ export default function RegisterPage() {
             <CardFooter className="flex-col space-y-2">
                 <Separator />
                 <p className="text-sm text-muted-foreground text-center pt-2">
-                    Already have an account?{" "}
+                    Đã có tài khoản?{" "}
                     <Link href="/login" className="text-primary hover:underline font-medium">
-                        Sign in
+                        Đăng nhập
                     </Link>
                 </p>
                 <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
-                    ← Back to home
+                    ← Về trang chủ
                 </Link>
             </CardFooter>
         </Card>

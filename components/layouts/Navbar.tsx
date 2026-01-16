@@ -41,25 +41,25 @@ const getNavItems = (role: string): NavItem[] => {
     switch (role) {
         case 'Student':
             return [
-                { title: 'Dashboard', href: '/student', icon: LayoutDashboard },
-                { title: 'My Courses', href: '/student/courses', icon: BookOpen },
-                { title: 'Registration', href: '/student/registration', icon: Plus },
-                { title: 'Grades', href: '/student/grades', icon: GraduationCap },
+                { title: 'Trang chủ', href: '/student', icon: LayoutDashboard },
+                { title: 'Môn học', href: '/student/courses', icon: BookOpen },
+                { title: 'Đăng ký', href: '/student/registration', icon: Plus },
+                { title: 'Điểm số', href: '/student/grades', icon: GraduationCap },
             ];
         case 'Teacher':
             return [
-                { title: 'Dashboard', href: '/teacher', icon: LayoutDashboard },
-                { title: 'My Classes', href: '/teacher/classes', icon: BookOpen },
-                { title: 'Researches', href: '/teacher/research', icon: Microscope },
+                { title: 'Trang chủ', href: '/teacher', icon: LayoutDashboard },
+                { title: 'Lớp giảng dạy', href: '/teacher/classes', icon: BookOpen },
+                { title: 'Nghiên cứu', href: '/teacher/research', icon: Microscope },
             ];
         case 'Department':
             return [
-                { title: 'Dashboard', href: '/department', icon: LayoutDashboard },
-                { title: 'Courses', href: '/department/courses', icon: BookOpen },
-                { title: 'Sections', href: '/department/sections', icon: Layers },
-                { title: 'Students', href: '/department/students', icon: Users },
-                { title: 'Enrollments', href: '/department/enrollments', icon: GraduationCap },
-                { title: 'Reports', href: '/department/reports', icon: BarChart3 },
+                { title: 'Trang chủ', href: '/department', icon: LayoutDashboard },
+                { title: 'Môn học', href: '/department/courses', icon: BookOpen },
+                { title: 'Học phần', href: '/department/sections', icon: Layers },
+                { title: 'Sinh viên', href: '/department/students', icon: Users },
+                { title: 'Đăng ký học', href: '/department/enrollments', icon: GraduationCap },
+                { title: 'Báo cáo', href: '/department/reports', icon: BarChart3 },
             ];
         default:
             return [];
@@ -97,7 +97,7 @@ export function Navbar({ className }: NavbarProps) {
                         <GraduationCap className="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div className="hidden sm:block">
-                        <span className="text-lg font-bold tracking-tight">Apex University</span>
+                        <span className="text-lg font-bold tracking-tight">Đại học Apex</span>
                     </div>
                 </Link>
 
@@ -168,7 +168,7 @@ export function Navbar({ className }: NavbarProps) {
                             <DropdownMenuItem asChild>
                                 <Link href="/profile" className="cursor-pointer">
                                     <Settings className="mr-2 h-4 w-4" />
-                                    Profile Settings
+                                    Cài đặt hồ sơ
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
@@ -177,7 +177,7 @@ export function Navbar({ className }: NavbarProps) {
                                 onClick={handleLogout}
                             >
                                 <LogOut className="mr-2 h-4 w-4" />
-                                Log out
+                                Đăng xuất
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

@@ -62,10 +62,10 @@ export default function StudentDashboard() {
     };
 
     const stats = [
-        { title: "Enrolled Courses", value: enrollments.filter(e => e.status === 'Enrolled').length.toString(), icon: BookOpen, color: "text-blue-500", bgColor: "bg-blue-500/10" },
-        { title: "Completed Courses", value: enrollments.filter(e => e.status === 'Completed').length.toString(), icon: FileText, color: "text-orange-500", bgColor: "bg-orange-500/10" },
-        { title: "Current GPA", value: calculateGPA(), icon: TrendingUp, color: "text-green-500", bgColor: "bg-green-500/10" },
-        { title: "Total Enrollments", value: enrollments.length.toString(), icon: Calendar, color: "text-purple-500", bgColor: "bg-purple-500/10" },
+        { title: "Môn đang học", value: enrollments.filter(e => e.status === 'Enrolled').length.toString(), icon: BookOpen, color: "text-blue-500", bgColor: "bg-blue-500/10" },
+        { title: "Môn hoàn thành", value: enrollments.filter(e => e.status === 'Completed').length.toString(), icon: FileText, color: "text-orange-500", bgColor: "bg-orange-500/10" },
+        { title: "GPA hiện tại", value: calculateGPA(), icon: TrendingUp, color: "text-green-500", bgColor: "bg-green-500/10" },
+        { title: "Tổng đăng ký", value: enrollments.length.toString(), icon: Calendar, color: "text-purple-500", bgColor: "bg-purple-500/10" },
     ];
 
     if (isLoading) {
@@ -85,13 +85,13 @@ export default function StudentDashboard() {
         >
             <motion.div variants={item} className="space-y-2">
                 <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
-                    Student Portal
+                    Cổng Sinh viên
                 </Badge>
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-                    Welcome back, <span className="text-primary">{displayName}</span>
+                    Chào mừng, <span className="text-primary">{displayName}</span>
                 </h1>
                 <p className="text-muted-foreground mt-2 text-base md:text-lg">
-                    Here&apos;s your academic overview for this semester.
+                    Tổng quan học tập của bạn trong học kỳ này.
                 </p>
             </motion.div>
 
@@ -127,12 +127,12 @@ export default function StudentDashboard() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle>Current Enrollments</CardTitle>
-                            <CardDescription>Your active course registrations</CardDescription>
+                            <CardTitle>Các môn đang học</CardTitle>
+                            <CardDescription>Danh sách môn học đã đăng ký</CardDescription>
                         </div>
                         <Link href="/student/courses">
                             <Badge variant="outline" className="cursor-pointer hover:bg-primary/10">
-                                View All <ArrowRight className="ml-1 h-3 w-3" />
+                                Xem tất cả <ArrowRight className="ml-1 h-3 w-3" />
                             </Badge>
                         </Link>
                     </CardHeader>
@@ -140,9 +140,9 @@ export default function StudentDashboard() {
                         {enrollments.length === 0 ? (
                             <div className="text-center py-8 text-muted-foreground">
                                 <GraduationCap className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                                <p>No enrollments found</p>
+                                <p>Chưa có môn học nào</p>
                                 <Link href="/student/registration" className="text-primary hover:underline">
-                                    Register for courses
+                                    Đăng ký môn học
                                 </Link>
                             </div>
                         ) : (
@@ -162,9 +162,9 @@ export default function StudentDashboard() {
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-4">
-                                            {enrollment.grade && (
+                                                {enrollment.grade && (
                                                 <Badge variant="outline" className="font-mono">
-                                                    {enrollment.grade.letterGrade || 'In Progress'}
+                                                    {enrollment.grade.letterGrade || 'Đang học'}
                                                 </Badge>
                                             )}
                                             <Badge 
@@ -188,27 +188,27 @@ export default function StudentDashboard() {
             <motion.div variants={item}>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Quick Actions</CardTitle>
-                        <CardDescription>Common tasks and resources</CardDescription>
+                        <CardTitle>Thao tác nhanh</CardTitle>
+                        <CardDescription>Các tác vụ và tài nguyên phổ biến</CardDescription>
                     </CardHeader>
                     <CardContent className="text-muted-foreground">
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             <Link href="/student/registration">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                    <h3 className="font-medium mb-2">Course Registration</h3>
-                                    <p className="text-sm text-muted-foreground">Enroll in new courses</p>
+                                    <h3 className="font-medium mb-2">Đăng ký môn học</h3>
+                                    <p className="text-sm text-muted-foreground">Đăng ký các môn học mới</p>
                                 </div>
                             </Link>
                             <Link href="/student/courses">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                    <h3 className="font-medium mb-2">My Courses</h3>
-                                    <p className="text-sm text-muted-foreground">View enrolled courses</p>
+                                    <h3 className="font-medium mb-2">Môn học của tôi</h3>
+                                    <p className="text-sm text-muted-foreground">Xem các môn đã đăng ký</p>
                                 </div>
                             </Link>
                             <Link href="/student/grades">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                    <h3 className="font-medium mb-2">Check Grades</h3>
-                                    <p className="text-sm text-muted-foreground">View your academic performance</p>
+                                    <h3 className="font-medium mb-2">Xem điểm</h3>
+                                    <p className="text-sm text-muted-foreground">Xem kết quả học tập</p>
                                 </div>
                             </Link>
                         </div>

@@ -56,10 +56,10 @@ export default function TeacherDashboard() {
     const totalStudents = sections.reduce((sum, s) => sum + (s.enrolledCount || 0), 0);
 
     const stats = [
-        { title: "My Classes", value: sections.length.toString(), icon: BookOpen, color: "text-blue-500", bgColor: "bg-blue-500/10" },
-        { title: "Total Students", value: totalStudents.toString(), icon: Users, color: "text-purple-500", bgColor: "bg-purple-500/10" },
-        { title: "Open Sections", value: sections.filter(s => s.status === 'Open').length.toString(), icon: ClipboardList, color: "text-orange-500", bgColor: "bg-orange-500/10" },
-        { title: "Grades Locked", value: sections.filter(s => s.isGradeLocked).length.toString(), icon: CheckCircle, color: "text-green-500", bgColor: "bg-green-500/10" },
+        { title: "Lớp giảng dạy", value: sections.length.toString(), icon: BookOpen, color: "text-blue-500", bgColor: "bg-blue-500/10" },
+        { title: "Tổng sinh viên", value: totalStudents.toString(), icon: Users, color: "text-purple-500", bgColor: "bg-purple-500/10" },
+        { title: "Lớp đang mở", value: sections.filter(s => s.status === 'Open').length.toString(), icon: ClipboardList, color: "text-orange-500", bgColor: "bg-orange-500/10" },
+        { title: "Đã khóa điểm", value: sections.filter(s => s.isGradeLocked).length.toString(), icon: CheckCircle, color: "text-green-500", bgColor: "bg-green-500/10" },
     ];
 
     if (isLoading) {
@@ -79,13 +79,13 @@ export default function TeacherDashboard() {
         >
             <motion.div variants={item} className="space-y-2">
                 <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
-                    Teacher Portal
+                    Cổng Giảng viên
                 </Badge>
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-                    Welcome back, <span className="text-primary">{displayName}</span>
+                    Chào mừng, <span className="text-primary">{displayName}</span>
                 </h1>
                 <p className="text-muted-foreground mt-2 text-base md:text-lg">
-                    Manage your classes and student progress.
+                    Quản lý lớp học và tiến độ sinh viên.
                 </p>
             </motion.div>
 
@@ -121,12 +121,12 @@ export default function TeacherDashboard() {
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div>
-                            <CardTitle>My Classes</CardTitle>
-                            <CardDescription>Your assigned course sections</CardDescription>
+                            <CardTitle>Lớp giảng dạy</CardTitle>
+                            <CardDescription>Các lớp học phần được phân công</CardDescription>
                         </div>
                         <Link href="/teacher/classes">
                             <Badge variant="outline" className="cursor-pointer hover:bg-primary/10">
-                                View All <ArrowRight className="ml-1 h-3 w-3" />
+                                Xem tất cả <ArrowRight className="ml-1 h-3 w-3" />
                             </Badge>
                         </Link>
                     </CardHeader>
@@ -134,7 +134,7 @@ export default function TeacherDashboard() {
                         {sections.length === 0 ? (
                             <div className="text-center py-8 text-muted-foreground">
                                 <BookOpen className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                                <p>No classes assigned</p>
+                                <p>Chưa có lớp được phân công</p>
                             </div>
                         ) : (
                             <div className="space-y-3">
@@ -158,7 +158,7 @@ export default function TeacherDashboard() {
                                             <div className="flex items-center gap-4">
                                                 <div className="text-right">
                                                     <p className="font-medium">{section.enrolledCount}/{section.capacity}</p>
-                                                    <p className="text-xs text-muted-foreground">Students</p>
+                                                    <p className="text-xs text-muted-foreground">Sinh viên</p>
                                                 </div>
                                                 <Badge 
                                                     variant="outline" 
@@ -182,25 +182,25 @@ export default function TeacherDashboard() {
             <motion.div variants={item}>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Quick Actions</CardTitle>
-                        <CardDescription>Manage classes and grading</CardDescription>
+                        <CardTitle>Thao tác nhanh</CardTitle>
+                        <CardDescription>Quản lý lớp học và chấm điểm</CardDescription>
                     </CardHeader>
                     <CardContent className="text-muted-foreground">
                         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                             <Link href="/teacher/classes">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                    <h3 className="font-medium mb-2">Manage Classes</h3>
-                                    <p className="text-sm text-muted-foreground">View and manage your sections</p>
+                                    <h3 className="font-medium mb-2">Quản lý lớp học</h3>
+                                    <p className="text-sm text-muted-foreground">Xem và quản lý các lớp học phần</p>
                                 </div>
                             </Link>
                             <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                <h3 className="font-medium mb-2">Grade Submissions</h3>
-                                <p className="text-sm text-muted-foreground">Review and grade student work</p>
+                                <h3 className="font-medium mb-2">Chấm điểm</h3>
+                                <p className="text-sm text-muted-foreground">Xem và chấm bài của sinh viên</p>
                             </div>
                             <Link href="/teacher/research">
                                 <div className="p-4 border rounded-lg hover:bg-accent hover:border-primary/50 transition-all cursor-pointer">
-                                    <h3 className="font-medium mb-2">Research</h3>
-                                    <p className="text-sm text-muted-foreground">Manage research projects</p>
+                                    <h3 className="font-medium mb-2">Nghiên cứu</h3>
+                                    <p className="text-sm text-muted-foreground">Quản lý dự án nghiên cứu</p>
                                 </div>
                             </Link>
                         </div>

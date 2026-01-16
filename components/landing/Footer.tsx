@@ -7,28 +7,28 @@ import { Separator } from "@/components/ui/separator";
 export function Footer() {
     const footerLinks = {
         academics: [
-            { title: "Undergraduate", href: "#" },
-            { title: "Graduate", href: "#" },
-            { title: "Online Programs", href: "#" },
-            { title: "Research", href: "#" },
+            { title: "Đại học", href: "#" },
+            { title: "Sau đại học", href: "#" },
+            { title: "Chương trình trực tuyến", href: "#" },
+            { title: "Nghiên cứu", href: "#" },
         ],
         admissions: [
-            { title: "Apply", href: "/register" },
-            { title: "Visit Campus", href: "#" },
-            { title: "Financial Aid", href: "#" },
-            { title: "Tuition & Fees", href: "#" },
+            { title: "Đăng ký", href: "/register" },
+            { title: "Tham quan trường", href: "#" },
+            { title: "Hỗ trợ tài chính", href: "#" },
+            { title: "Học phí", href: "#" },
         ],
         campus: [
-            { title: "Student Life", href: "#" },
-            { title: "Housing", href: "#" },
-            { title: "Dining", href: "#" },
-            { title: "Athletics", href: "#" },
+            { title: "Đời sống sinh viên", href: "#" },
+            { title: "Ký túc xá", href: "#" },
+            { title: "Căn tin", href: "#" },
+            { title: "Thể thao", href: "#" },
         ],
         about: [
-            { title: "Our Mission", href: "#" },
-            { title: "Leadership", href: "#" },
-            { title: "News & Events", href: "#" },
-            { title: "Careers", href: "#" },
+            { title: "Sứ mệnh", href: "#" },
+            { title: "Lãnh đạo", href: "#" },
+            { title: "Tin tức & Sự kiện", href: "#" },
+            { title: "Tuyển dụng", href: "#" },
         ],
     };
 
@@ -50,30 +50,30 @@ export function Footer() {
                             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
                                 <GraduationCap className="h-5 w-5 text-primary-foreground" />
                             </div>
-                            <span className="text-lg font-bold">Apex University</span>
+                            <span className="text-lg font-bold">Đại học Apex</span>
                         </Link>
                         <p className="text-sm text-muted-foreground max-w-xs">
-                            Excellence in education since 1850. Shaping leaders and innovators for over a century.
+                            Xuất sắc trong giáo dục từ năm 1850. Đào tạo lãnh đạo và nhà đổi mới hơn một thế kỷ.
                         </p>
                         <div className="space-y-2">
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                 <MapPin className="h-4 w-4" />
-                                <span>123 University Ave, Cambridge, MA 02138</span>
+                                <span>123 Đường Đại học, Quận 1, TP.HCM</span>
                             </div>
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                 <Phone className="h-4 w-4" />
-                                <span>(617) 555-1234</span>
+                                <span>(028) 1234-5678</span>
                             </div>
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                 <Mail className="h-4 w-4" />
-                                <span>info@apexuniversity.edu</span>
+                                <span>info@apexuniversity.edu.vn</span>
                             </div>
                         </div>
                     </div>
 
                     {/* Links Columns */}
                     <div>
-                        <h3 className="font-semibold mb-4">Academics</h3>
+                        <h3 className="font-semibold mb-4">Học thuật</h3>
                         <ul className="space-y-2">
                             {footerLinks.academics.map((link) => (
                                 <li key={link.title}>
@@ -89,7 +89,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4">Admissions</h3>
+                        <h3 className="font-semibold mb-4">Tuyển sinh</h3>
                         <ul className="space-y-2">
                             {footerLinks.admissions.map((link) => (
                                 <li key={link.title}>
@@ -105,7 +105,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4">Campus Life</h3>
+                        <h3 className="font-semibold mb-4">Đời sống</h3>
                         <ul className="space-y-2">
                             {footerLinks.campus.map((link) => (
                                 <li key={link.title}>
@@ -121,7 +121,7 @@ export function Footer() {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold mb-4">About</h3>
+                        <h3 className="font-semibold mb-4">Giới thiệu</h3>
                         <ul className="space-y-2">
                             {footerLinks.about.map((link) => (
                                 <li key={link.title}>
@@ -142,7 +142,7 @@ export function Footer() {
                 {/* Bottom Section */}
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     <p className="text-sm text-muted-foreground">
-                        © {new Date().getFullYear()} Apex University. All rights reserved.
+                        © {new Date().getFullYear()} Đại học Apex. Bản quyền được bảo hộ.
                     </p>
 
                     {/* Social Links */}
@@ -165,10 +165,10 @@ export function Footer() {
                     {/* Legal Links */}
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <Link href="#" className="hover:text-foreground transition-colors">
-                            Privacy Policy
+                            Chính sách Bảo mật
                         </Link>
                         <Link href="#" className="hover:text-foreground transition-colors">
-                            Terms of Service
+                            Điều khoản Dịch vụ
                         </Link>
                     </div>
                 </div>
